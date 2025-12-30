@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year Countdown 2026</title>
+    <style>
+        /* CSS Reset and Basic Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle, #1a1a2e 0%, #16213e 100%);
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Background Particle/Star Effect (Optional visual flair) */
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+        }
+
+        /* Container Styling */
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .year {
+            color: #ffd700; /* Gold color */
+        }
+
+        /* Countdown Box Styling */
+        .countdown {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 120px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .time-box h2 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .time-box small {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        /* Message when countdown ends */
+        #end-message {
+            display: none;
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-top: 20px;
+            animation: popIn 0.5s ease-out;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .time-box { min-width: 80px; padding: 15px; }
+            .time-box h2 { font-size: 2rem; }
+            .time-box small { font-size: 0.7rem; }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background"></div>
+
+    <div class="container">
+        <h1>Counting down to <span class="year">2026</span></h1>
+        
+        <div class="countdown" id="countdown">
+            <div class="time-box">
+                <h2 id="days">00</h2>
+                <small>Days</small>
+            </div>
+            <div class="time-box">
+                <h2 id="hours">00</h2>
+                <small>Hours</small>
+            </div>
+            <div class="time-box">
+                <h2 id="minutes">00</h2>
+                <small>Minutes</small>
+            </div>
+            <div class="time-box">
+                <h2 id="seconds">00</h2>
+                <small>Seconds</small>
+            </div>
+        </div>
+
+        <div id="end-message">Happy New Year 2026! 🎉</div>
+    </div>
+
+    <script>
+        // Set the target date: January 1, 2026 00:00:00
+        const currentYear = new Date().getFullYear();
+        // Ensure we target 2026 specifically
+        const newYearTime = new Date('January 1, 2026 00:00:00').getTime();
+
+        // Update the countdown every 1 second
+        const countdownInterval = setInterval(updateCountdown, 1000);
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = newYearTime - now;
+
+            // Calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result
+            document.getElementById('days').innerText = formatTime(days);
+            document.getElementById('hours').innerText = formatTime(hours);
+            document.getElementById('minutes').innerText = formatTime(minutes);
+            document.getElementById('seconds').innerText = formatTime(seconds);
+
+            // If the count down is finished, write some text 
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById('countdown').style.display = 'none';
+                document.getElementById('end-message').style.display = 'block';
+                document.querySelector('h1').innerText = 'Welcome to';
+            }
+        }
+
+        // Helper function to add leading zero (e.g., "9" becomes "09")
+        function formatTime(time) {
+            return time < 10 ? `0${time}` : time;
+        }
+
+        // Run immediately on load so there isn't a 1-second delay
+        updateCountdown();
+    </script>
+</body>
+</html>
